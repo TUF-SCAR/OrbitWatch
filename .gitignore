@@ -13,6 +13,7 @@ venv/
 !.env.example
 nothing.py
 .orbitwatch-backups/
+*.pem
 
 # Logs
 logs

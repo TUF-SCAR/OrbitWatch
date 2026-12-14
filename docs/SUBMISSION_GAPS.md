@@ -1,5 +1,8 @@
 # Submission gaps —24October2026 IST
 
+Historical planning record from before submission. See the [V6 release audit](final-release-audit.md)
+and [maintenance status](../README.md#project-status) for the completed release.
+
 Deadline: **1 November 2026**. Current baseline `ac36865` plus preserved Weather reliability and the uncommitted
 global Weather/natural-events expansion. See [weighted assessment](COMPLETION_ASSESSMENT.md) (about79%, moderate
 confidence ±5), [Weather](WEATHER.md), [deployment](DEPLOYMENT.md) and

@@ -1,5 +1,11 @@
 # Live Earth clouds and precipitation — 27 October 2026
 
+This records the October rendering pass. V6 replaced its regional cloud
+acquisition, playback and modeled-cloud fallback with shared backend-prepared
+infrared imagery. Live Weather also gained humidity and pressure with a separate
+Wind Flow control. [Current infrared behavior](OBSERVED_CLOUDS.md) ·
+[V6 weather and mobile release history](FINAL_DAY_DEVLOG.md)
+
 Live Earth starts on Esri with Clouds selected and enabled, including when a
 Google token is configured. Other maps remain selectable. Weather uses the same
 preview-card interaction as Map Settings, with Clouds, Precipitation, Temperature

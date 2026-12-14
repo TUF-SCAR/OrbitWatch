@@ -1,5 +1,11 @@
 # Earth imagery and provider configuration — 12 October 2026
 
+**V6 status.** Time Explorer uses reference basemaps. Esri is the default and
+NASA GIBS can supply a fixed Blue Marble reference composite. Neither map follows
+the selected scene date. ERA5 weather is independent of the basemap. The dated
+GIBS coverage and verification sections below record earlier experiments.
+[Current mode behavior](../README.md#features)
+
 ## Ownership and truthful provider state
 
 `earthMapProviders.js` contains factories; `baseMap.js` owns asynchronous switching.

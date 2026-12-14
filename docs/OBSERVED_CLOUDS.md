@@ -1,5 +1,17 @@
 # Live Earth observed clouds — 26 October 2026
 
+**V6 status.** The licensed EUMETView adapter in [the backend](../backend/services/infrared.py)
+prepares the latest valid advertised composite and shares a bounded cache across
+visitors. The browser reads prepared global imagery through OrbitWatch. It can
+retain a valid cached observation at its original time, and shows unavailable
+when no usable observation exists. The earlier direct WMS requests, regional
+crops, playback, and modeled fallback described below are historical.
+
+This service is based on EUMETSAT EUMETView infrared cloud imagery. Credit
+EUMETSAT / NOAA / JMA under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+for the licensed `mumi:worldcloudmap_ir108` layer (EUMHD-19074). The display
+modifies brightness into opacity to emphasize cold clouds.
+
 The Clouds selector uses explicitly labeled infrared observations, with an
 explicitly labeled NOAA GFS modeled-cloud fallback when observations fail and
 no cached observation exists. Both retain their source times. See

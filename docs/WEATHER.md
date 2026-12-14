@@ -1,4 +1,4 @@
-> Live Earth now offers **Observed clouds · infrared** (EUMETSAT real composite slots) separately from **Modeled cloud coverage** (GFS). See [OBSERVED_CLOUDS.md](OBSERVED_CLOUDS.md) for source research, scientific limitations, playback, budgets and validation.
+> V6 Live Earth has backend-prepared EUMETSAT infrared clouds, GFS temperature, precipitation, humidity and pressure, independent Wind Flow, and location weather. For current Time Explorer weather and source-time selection, see the [README](../README.md#scientific-accuracy-and-limitations). The sections below preserve earlier Live Earth development and verification. [Current infrared ownership](OBSERVED_CLOUDS.md)
 
 > Surface Wind now uses animated, depth-tested flow instead of baked arrows. See [WIND_FLOW.md](WIND_FLOW.md) for scientific limitations, tuning, library evaluation and native validation. Temperature, precipitation and modeled cloud coverage retain their approved renderer.
 

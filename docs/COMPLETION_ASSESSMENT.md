@@ -1,5 +1,8 @@
 # Scope and completion assessment —24October2026 IST
 
+Historical assessment from before submission. See the [V6 release audit](final-release-audit.md)
+and [maintenance status](../README.md#project-status) for the completed release.
+
 Initial Weather baseline: `55bb762`. Current expansion preserves main `ac36865`
 and the pending normal-cache reliability fixes.
 Deadline: **1 November 2026**. Scores assess working requirements, not commit size,

@@ -1,5 +1,9 @@
 # External API usage — inspected 13 October 2026
 
+For current V6 source ownership and reference-map behavior, see the
+[README](../README.md#data-sources). The dated workload measurements below apply
+to their recorded revisions.
+
 ## Actual request ownership
 
 Frontend catalog/status/position/trajectory/orbit calls go to OrbitWatch FastAPI.
@@ -58,6 +62,8 @@ custom proxy, disk tile archive, image analysis of Google content or quota
 circumvention is added. Quotas depend on the user's account; monitor its dashboard
 and restrict the browser token to approved origins/assets.
 
+V6 uses the fixed NASA GIBS Blue Marble composite as a reference basemap option.
+The following paragraph records the earlier dated imagery experiment.
 [NASA GIBS access documentation](https://nasa-gibs.github.io/gibs-api-docs/access-basics/)
 defines advertised dates/matrices. No numeric public quota is assumed here.
 Metadata has one-hour successful cache and in-flight deduplication; failures
@@ -172,5 +178,9 @@ All endpoints return private,no-store. No arbitrary URL, bbox, pagination or
 provider credential can be supplied by a client. See [contracts and budgets](NATURAL_EVENTS.md).
 
 ## Observed cloud visualization (26 October 2026)
+
+V6 fetches the licensed EUMETView composite through the backend and serves
+prepared imagery from a shared cache. The browser-side WMS architecture and
+budgets below describe the earlier implementation. [Current infrared ownership](OBSERVED_CLOUDS.md)
 
 The Live browser accesses the public EUMETView WMS without credentials. This is separate from NOAA forecast retrieval. Metadata:15-minute cache; images:one sequential request per advertised three-hourly frame;2/3/4 frame cache by quality. Repeated global playback and opacity make no new cloud requests. Balanced/Quality settled regional views may request a same-slot crop (650ms settle, at least10s between attempts, two cached regions); small view changes reuse coverage/pending work. Regional requests share the existing provider cap, timeout and backoff. Per-session cap24attempts/15min,60s timeout,minimum120s backoff and longer Retry-After. Hidden/layer/travel/Time/logout cancel work. No new backend account/lease/database writes. These are client-session safeguards, not a durable multi-user upstream quota. See [OBSERVED_CLOUDS.md](OBSERVED_CLOUDS.md) for source terms and coverage; actual request accounting and limitations are recorded in the ignored evidence/checkpoint.

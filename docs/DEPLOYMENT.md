@@ -1,7 +1,27 @@
 # Deployment prerequisites and outage behavior
 
-Validated locally 23 October 2026. No hosting provider has been selected and no
-production deployment, schema change or account change was made by this batch.
+The [V6 release audit](final-release-audit.md) records the verified production
+layout. Cloudflare Pages serves the frontend. AWS EC2 runs FastAPI behind Caddy
+and hosts separate systemd workers for notifications and ERA5. The API and
+workers use Supabase PostgreSQL and the ERA5 archive uses private Storage.
+
+For current local setup, including the complete schema on a disposable target,
+see the [README](../README.md#getting-started). The operational notes below
+include dated setup and outage checks from earlier batches.
+
+## Release workflow
+
+The [backend workflow](../.github/workflows/deploy-backend.yml) runs on a push to
+`main` or a manual dispatch. It validates [the deploy helper](../deploy/orbitwatch-deploy.sh)
+and sends the target revision to EC2 through AWS Systems Manager. Cloudflare
+Pages builds the Vite frontend. Review the exact target and diff before an
+authorized release. Keep the independent ERA5 worker and its campaign untouched.
+
+For a documentation-only push, prefix the commit subject with
+`[CF-Pages-Skip]` and include `[skip actions]`. These suppress the Pages build
+and the push-triggered EC2 workflow respectively.
+[Cloudflare Pages skip rules](https://developers.cloudflare.com/pages/configuration/git-integration/github-integration/#skipping-a-build-via-a-commit-message) ·
+[GitHub Actions skip rules](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/skip-workflow-runs)
 
 ## Repeatable setup
 
@@ -126,18 +146,16 @@ The existing Vite Cesium plugin copies required Cesium resources into dist.
 Configure origin-restricted Cesium/CARTO keys and retain provider attribution.
 Unconfigured CARTO is disabled; account/network rights require target-host checks.
 
-Before submission: staging login/register/restore/expiry, DB failure/recovery,
+Before an application release: staging login/register/restore/expiry, DB failure/recovery,
 tracking refresh/coverage, Focus/Follow, Earth/celestial return, both modes,
 provider failure/fallback and logout cleanup; TLS, SPA routes, assets, readiness,
 DB connection count, persistent budget ownership and backup recovery. Use test
 accounts/storage, never deliberately disconnect the existing production database.
 
-Remaining larger work: login/register abuse limits at the trusted proxy or app
-(rate limiting is not implemented here); historical schema/source coverage;
-secret rotation/monitoring/backup policy; hosted end-to-end verification and final
-submission demo. The localStorage JWT model remains unchanged (protect against
-XSS with reviewed dependencies and an appropriate deployed CSP). No claim of a
-complete security audit or production certification is made.
+For current authentication controls, deployment verification, and remaining
+security considerations, see the [V6 release audit](final-release-audit.md).
+The application uses browser localStorage for session tokens. Protect against
+XSS with reviewed dependencies and an appropriate deployed CSP.
 
 Implementation references: [SQLAlchemy2.0 disconnect handling](https://docs.sqlalchemy.org/en/20/core/pooling.html#disconnect-handling-pessimistic)
 explains that pre-ping does not rescue an interrupted transaction;
